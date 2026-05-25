@@ -1,0 +1,60 @@
+{
+  "name": "@quickcontract/sdk",
+  "version": "0.1.0",
+  "description": "The official TypeScript SDK for QuickContract — the new standard for contracts. For humans and AI agents.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./signing": {
+      "types": "./dist/signing.d.ts",
+      "import": "./dist/signing.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts src/signing.ts --format esm --dts --clean",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "quickcontract",
+    "contracts",
+    "agents",
+    "ed25519",
+    "signing",
+    "sdk"
+  ],
+  "author": "QuickContract",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/QuickContractIO/quickcontract-node",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/QuickContractIO/quickcontract-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/QuickContractIO/quickcontract-node/issues"
+  },
+  "dependencies": {
+    "zod": "^3.23.0",
+    "@noble/ed25519": "^2.1.0",
+    "@noble/hashes": "^1.4.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "vitest": "^2.1.0",
+    "@types/node": "^20.0.0",
+    "tsup": "^8.0.0"
+  }
+}
